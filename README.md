@@ -9,6 +9,7 @@ Repository delle esercitazioni di **Strumenti di Sviluppo Software** (UniGe DIBR
 - [`es3-azure-vm/`](./es3-azure-vm): **Esercitazione 3 (Cloud Computing - VM Azure)** — Guida ai passaggi su Azure Portal, connessione SSH e script `install-docker.sh`.
 - [`es4-compose-reverse-proxy/`](./es4-compose-reverse-proxy): **Esercitazione 4 (Microservizi & Reverse Proxy Nginx)** — Build con `git clone` di FE/BE, reverse proxy Nginx (`/api/` e `/`) e `docker-compose.yaml`.
 - [`jenkins/`](./jenkins): **Esercitazione 5 (Automation Server - Jenkins)** — Setup Docker Jenkins LTS + DinD e pipeline dichiarativa in `jenkins/jenkinsfile`.
+- [`es6-keycloak/`](./es6-keycloak): **Esercitazione 6 (AuthN/AuthZ con Keycloak)** — Stack FE/BE (`develop`) + Nginx proxy + Keycloak con import del realm `banking`.
 
 ## Avvio rapido
 
@@ -49,3 +50,13 @@ docker compose up -d --build
 ```
 
 Poi aprire `http://localhost:8080` e collegare una Pipeline a `jenkins/jenkinsfile`.
+
+### Esercitazione 6 (Keycloak)
+
+```bash
+cd es6-keycloak
+cp .env.example .env   # imposta KEYCLOAK_ADMIN_PASSWORD
+docker compose up -d --build
+```
+
+Poi aprire `http://localhost:8080/admin` (console admin) e `http://localhost:4200` (app protetta da Keycloak).

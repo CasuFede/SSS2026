@@ -1,0 +1,56 @@
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.3.5
+    command: ["start-dev", "--import-realm"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN_USER:?Set KEYCLOAK_ADMIN_USER}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:?Set KEYCLOAK_ADMIN_PASSWORD}
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ./keycloak/banking-realm.json:/opt/keycloak/data/import/banking-realm.json:ro
+      - keycloak-data:/opt/keycloak/data
+    networks:
+      - app-network
+
+  backend:
+    image: somebanking-backend:develop
+    build: ./backend
+    environment:
+      KEYCLOAK_ISSUER: http://localhost:8080/realms/banking
+      KEYCLOAK_AUDIENCE: banking-api
+      KEYCLOAK_JWKS_URL: http://keycloak:8080/realms/banking/protocol/openid-connect/certs
+    expose:
+      - "8000"
+    depends_on:
+      - keycloak
+    networks:
+      - app-network
+
+  frontend:
+    image: somebanking-frontend:develop
+    build: ./frontend
+    expose:
+      - "80"
+    depends_on:
+      - backend
+    networks:
+      - app-network
+
+  proxy:
+    image: somebanking-proxy:develop
+    build: ./proxy
+    ports:
+      - "127.0.0.1:4200:80"
+    depends_on:
+      - frontend
+      - backend
+    networks:
+      - app-network
+
+volumes:
+  keycloak-data:
+
+networks:
+  app-network:
+    driver: bridge
