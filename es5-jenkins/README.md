@@ -1,6 +1,6 @@
 # Esercitazione 5 - Automation Server (Jenkins)
 
-Installazione locale di **Jenkins LTS** tramite Docker (con sidecar `docker:dind` per poter eseguire build Docker dalle pipeline, come da documentazione ufficiale `https://www.jenkins.io/doc/book/installing/docker/`) e pipeline dichiarativa in `jenkins/jenkinsfile`.
+Installazione locale di **Jenkins LTS** tramite Docker (con sidecar `docker:dind` per poter eseguire build Docker dalle pipeline, come da documentazione ufficiale `https://www.jenkins.io/doc/book/installing/docker/`) e pipeline dichiarativa in `es5-jenkins/jenkinsfile` (nota: nella slide viene indicato `[root_dir]/jenkins/jenkinsfile`, qui organizzato nella cartella `es5-jenkins/` per uniformità con le altre esercitazioni).
 
 ## Contenuto
 
@@ -13,7 +13,7 @@ Installazione locale di **Jenkins LTS** tramite Docker (con sidecar `docker:dind
 ### 1. Avvio di Jenkins LTS via Docker
 
 ```bash
-cd jenkins
+cd es5-jenkins
 docker compose up -d --build
 ```
 
@@ -31,13 +31,13 @@ Aprire `http://localhost:8080`, inserire la password, installare i **default (su
 
 Creare un **Freestyle project** (es. `es5-freestyle-check`) con uno step *Execute shell* per verificare ambiente e accesso a Docker (`docker --version && docker info`).
 
-### 4 & 5. Pipeline da `jenkins/jenkinsfile`
+### 4 & 5. Pipeline da `es5-jenkins/jenkinsfile`
 
 Creare un job di tipo **Pipeline** configurato con:
 - **Definition**: `Pipeline script from SCM`
 - **SCM**: `Git`
 - **Repository URL**: `https://github.com/CasuFede/SSS2026.git`
 - **Branch Specifier**: `*/main`
-- **Script Path**: `jenkins/jenkinsfile`
+- **Script Path**: `es5-jenkins/jenkinsfile`
 
 All'avvio (**Build Now**), Jenkins clona il repository personale ed esegue la build delle due immagini `somebanking-backend:jenkins` e `somebanking-frontend:jenkins`.
