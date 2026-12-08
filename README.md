@@ -7,6 +7,7 @@ Repository delle esercitazioni di **Strumenti di Sviluppo Software** (UniGe DIBR
 - [`es1-docker-nginx/`](./es1-docker-nginx): **Esercitazione 1 (Docker CLI & Dockerfile)** — Webserver `nginx:alpine` con pagina HTML di login.
 - [`es2-somebankingapp/`](./es2-somebankingapp): **Esercitazione 2 (Dockerizzazione Webapp FE/BE)** — Simple Banking Application con backend FastAPI, frontend Angular e `docker-compose.yml`.
 - [`es3-azure-vm/`](./es3-azure-vm): **Esercitazione 3 (Cloud Computing - VM Azure)** — Guida ai passaggi su Azure Portal, connessione SSH e script `install-docker.sh`.
+- [`es4-compose-reverse-proxy/`](./es4-compose-reverse-proxy): **Esercitazione 4 (Microservizi & Reverse Proxy Nginx)** — Build con `git clone` di FE/BE, reverse proxy Nginx (`/api/` e `/`) e `docker-compose.yaml`.
 
 ## Avvio rapido
 
@@ -28,3 +29,13 @@ docker compose up --build
 ### Esercitazione 3
 
 Vedi [`es3-azure-vm/README.md`](./es3-azure-vm/README.md) e lo script [`es3-azure-vm/install-docker.sh`](./es3-azure-vm/install-docker.sh).
+
+### Esercitazione 4
+
+```bash
+cd es4-compose-reverse-proxy
+docker build -t somebanking-backend:v1 ./backend
+docker build -t somebanking-frontend:v1 ./frontend
+docker build -t somebanking-proxy:v1 ./proxy
+docker compose up -d
+```
